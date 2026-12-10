@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.backend.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": [
+    "server.ts",
+    "backend/server.ts",
+    "backend/app.ts",
+    "backend/Config/**/*.ts",
+    "backend/Controllers/**/*.ts",
+    "backend/DB/**/*.ts",
+    "backend/Middlewares/**/*.ts",
+    "backend/Models/**/*.ts",
+    "backend/Routes/**/*.ts",
+    "backend/Services/**/*.ts",
+    "backend/Utils/**/*.ts"
+  ],
+  "exclude": ["node_modules", "backend/node_modules", "backend/dist"]
+}

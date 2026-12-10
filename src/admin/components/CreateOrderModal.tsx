@@ -1,0 +1,419 @@
+import { useState, type FormEvent } from "react";
+import { services } from "@shared/data/services";
+import { useAdminAuth } from "@admin/auth/useAdminAuth";
+import {
+  createAdminOrder,
+  generateAdminAwb,
+  type EnquiryRecord,
+  type OrderRecord,
+} from "@admin/api/adminApi";
+
+interface CreateOrderModalProps {
+  enquiry?: EnquiryRecord | null;
+  onClose: () => void;
+  onCreated: (order: OrderRecord) => void;
+}
+
+function fromInputDate(v: string): string {
+  if (!v) return "";
+  const d = new Date(`${v}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+function extractWeight(enquiry?: EnquiryRecord | null): string {
+  if (!enquiry?.details) return "";
+  const keys = ["Cargo Weight", "Weight", "Approximate Weight", "Package Weight", "weight"];
+  for (const key of keys) {
+    if (enquiry.details[key]) return enquiry.details[key];
+  }
+  return "";
+}
+
+export default function CreateOrderModal({ enquiry, onClose, onCreated }: CreateOrderModalProps) {
+  const { token } = useAdminAuth();
+  const isManual = !enquiry;
+
+  const [form, setForm] = useState({
+    customerName: enquiry?.customerName ?? "",
+    companyName: enquiry?.companyName ?? "",
+    email: enquiry?.email ?? "",
+    phone: enquiry?.phone ?? "",
+    serviceName: enquiry?.serviceName ?? services[0]?.name ?? "Ocean Freight Forwarding",
+    origin: enquiry?.origin ?? "",
+    destination: enquiry?.destination ?? "",
+    awbNumber: "",
+    shipmentType: enquiry?.serviceName ?? services[0]?.name ?? "Ocean Freight Forwarding",
+    shipmentDate: "",
+    estimatedDelivery: "",
+    currentLocation: enquiry?.origin ?? "",
+    cargoType: enquiry?.cargoType ?? "",
+    weight: extractWeight(enquiry),
+    packageDetails: "",
+    notes: enquiry?.message ?? "",
+  });
+
+  const [error, setError] = useState("");
+  const [generatingAwb, setGeneratingAwb] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const set = (key: keyof typeof form, value: string) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
+
+  const handleGenerateAwb = async () => {
+    if (!token) return;
+    setError("");
+    setGeneratingAwb(true);
+    try {
+      const awb = await generateAdminAwb(token);
+      set("awbNumber", awb);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to generate a unique AWB number.");
+    } finally {
+      setGeneratingAwb(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!token) return;
+    setError("");
+
+    if (isManual) {
+      if (form.customerName.trim().length < 2) {
+        setError("Please enter the customer name.");
+        return;
+      }
+      if (!form.origin.trim()) {
+        setError("Please enter the origin location.");
+        return;
+      }
+      if (!form.destination.trim()) {
+        setError("Please enter the destination location.");
+        return;
+      }
+    }
+
+    if (!form.shipmentType.trim()) {
+      setError("Please enter the shipment type.");
+      return;
+    }
+    if (!form.currentLocation.trim()) {
+      setError("Please enter the current location.");
+      return;
+    }
+    if (!form.cargoType.trim()) {
+      setError("Please enter the cargo type.");
+      return;
+    }
+
+    const matchedService = services.find((s) => s.name === form.serviceName);
+
+    setSubmitting(true);
+    try {
+      const created = await createAdminOrder(token, {
+        enquiryId: enquiry?.enquiryId,
+        awbNumber: form.awbNumber.trim(),
+        customerName: form.customerName.trim(),
+        companyName: form.companyName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        serviceSlug: enquiry?.serviceSlug || matchedService?.slug || "",
+        serviceName: enquiry?.serviceName || form.serviceName.trim(),
+        origin: form.origin.trim(),
+        destination: form.destination.trim(),
+        shipmentType: form.shipmentType.trim(),
+        shipmentDate: fromInputDate(form.shipmentDate),
+        estimatedDelivery: fromInputDate(form.estimatedDelivery),
+        currentLocation: form.currentLocation.trim(),
+        cargoType: form.cargoType.trim(),
+        weight: form.weight.trim(),
+        packageDetails: form.packageDetails.trim(),
+        notes: form.notes.trim(),
+      });
+      onCreated(created);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to create order.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const infoRows = enquiry
+    ? [
+        {
+          label: "Customer",
+          value: `${enquiry.customerName}${enquiry.companyName ? ` • ${enquiry.companyName}` : ""}`,
+        },
+        { label: "Email", value: enquiry.email },
+        { label: "Phone", value: enquiry.phone || "—" },
+        { label: "Enquiry ID", value: enquiry.enquiryId },
+      ]
+    : [];
+
+  const fields = [
+    { key: "shipmentType", label: "Shipment Type *", type: "text" },
+    { key: "shipmentDate", label: "Shipment Date", type: "date" },
+    { key: "estimatedDelivery", label: "Estimated Delivery Date", type: "date" },
+    { key: "currentLocation", label: "Current Location *", type: "text" },
+    { key: "cargoType", label: "Cargo Type *", type: "text" },
+    { key: "weight", label: "Cargo Weight", type: "text" },
+    { key: "packageDetails", label: "Package / Container Details", type: "text" },
+  ] as const;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 py-10">
+      <div className="w-full max-w-2xl rounded-lg border border-background-200 bg-background-50 shadow-card">
+        <div className="flex items-start justify-between border-b border-background-200 p-6">
+          <div>
+            <h2 className="font-heading text-lg font-bold text-foreground-950">
+              {isManual ? "Create New Order" : "Create Order"}
+            </h2>
+            <p className="mt-1 text-xs text-foreground-500">
+              {isManual ? (
+                "Create a confirmed shipment order directly without a prior website enquiry."
+              ) : (
+                <>
+                  Create a confirmed shipment order from accepted enquiry{" "}
+                  <span className="font-semibold text-primary-700">{enquiry.enquiryId}</span>.
+                </>
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-9 w-9 items-center justify-center rounded-md text-foreground-500 transition hover:bg-background-100 hover:text-foreground-800"
+            aria-label="Close"
+          >
+            <i className="ri-close-line text-xl" aria-hidden />
+          </button>
+        </div>
+
+        <form onSubmit={(e) => void handleSubmit(e)} className="p-6">
+          {enquiry ? (
+            <div className="rounded-md bg-background-100 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-foreground-500">
+                Enquiry Information (pre-filled)
+              </p>
+              <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {infoRows.map((row) => (
+                  <div key={row.label}>
+                    <dt className="text-xs text-foreground-500">{row.label}</dt>
+                    <dd className="text-sm font-medium text-foreground-800">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 rounded-md bg-background-100 p-4 sm:grid-cols-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-foreground-500 sm:col-span-2">
+                Customer &amp; Route Details
+              </p>
+              <div>
+                <label htmlFor="manual-customer" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Customer Name *
+                </label>
+                <input
+                  id="manual-customer"
+                  type="text"
+                  value={form.customerName}
+                  onChange={(e) => set("customerName", e.target.value)}
+                  placeholder="Full name"
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+              <div>
+                <label htmlFor="manual-company" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Company Name
+                </label>
+                <input
+                  id="manual-company"
+                  type="text"
+                  value={form.companyName}
+                  onChange={(e) => set("companyName", e.target.value)}
+                  placeholder="Company"
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+              <div>
+                <label htmlFor="manual-email" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Email
+                </label>
+                <input
+                  id="manual-email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => set("email", e.target.value)}
+                  placeholder="customer@company.com"
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+              <div>
+                <label htmlFor="manual-phone" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Phone
+                </label>
+                <input
+                  id="manual-phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => set("phone", e.target.value)}
+                  placeholder="+91 ..."
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label htmlFor="manual-service" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Logistics Service *
+                </label>
+                <select
+                  id="manual-service"
+                  value={form.serviceName}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setForm((prev) => ({
+                      ...prev,
+                      serviceName: next,
+                      shipmentType: next,
+                    }));
+                  }}
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                >
+                  {services.map((s) => (
+                    <option key={s.slug} value={s.name}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="manual-origin" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Origin *
+                </label>
+                <input
+                  id="manual-origin"
+                  type="text"
+                  value={form.origin}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setForm((prev) => ({
+                      ...prev,
+                      origin: next,
+                      currentLocation: prev.currentLocation || next,
+                    }));
+                  }}
+                  placeholder="City / Port"
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+              <div>
+                <label htmlFor="manual-destination" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  Destination *
+                </label>
+                <input
+                  id="manual-destination"
+                  type="text"
+                  value={form.destination}
+                  onChange={(e) => set("destination", e.target.value)}
+                  placeholder="City / Port"
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+            </div>
+          )}
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="create-awbNumber" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                AWB Number (Air Waybill)
+              </label>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="create-awbNumber"
+                  type="text"
+                  value={form.awbNumber}
+                  onChange={(e) => set("awbNumber", e.target.value)}
+                  placeholder="Leave blank to auto-generate, or click Generate AWB"
+                  className="w-full flex-1 rounded-md border border-background-300 bg-background-50 px-4 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleGenerateAwb()}
+                  disabled={generatingAwb || submitting}
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-primary-300 bg-primary-50 px-4 py-2.5 text-xs font-semibold text-primary-700 transition hover:bg-primary-100 disabled:opacity-50"
+                >
+                  <i
+                    className={generatingAwb ? "ri-loader-4-line animate-spin" : "ri-magic-line"}
+                    aria-hidden
+                  />
+                  {generatingAwb ? "Generating..." : "Generate AWB"}
+                </button>
+              </div>
+              <p className="mt-1.5 text-xs text-foreground-500">
+                Customers track their shipment using this AWB number. If left empty, a unique AWB will be assigned automatically.
+              </p>
+            </div>
+
+            {fields.map((field) => (
+              <div key={field.key}>
+                <label htmlFor={`create-${field.key}`} className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                  {field.label}
+                </label>
+                <input
+                  id={`create-${field.key}`}
+                  type={field.type}
+                  value={form[field.key]}
+                  onChange={(e) => set(field.key, e.target.value)}
+                  className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+                />
+              </div>
+            ))}
+
+            <div className="sm:col-span-2">
+              <label htmlFor="create-notes" className="mb-1.5 block text-xs font-semibold text-foreground-700">
+                Additional Notes
+              </label>
+              <textarea
+                id="create-notes"
+                rows={3}
+                maxLength={500}
+                value={form.notes}
+                onChange={(e) => set("notes", e.target.value)}
+                className="w-full resize-none rounded-md border border-background-300 bg-background-50 px-4 py-2.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+              />
+            </div>
+          </div>
+
+          {error && (
+            <div className="mt-4 flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <i className="ri-error-warning-line mt-0.5" aria-hidden />
+              {error}
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-col-reverse items-stretch justify-end gap-3 sm:flex-row sm:items-center">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-300 px-5 py-2.5 text-sm font-semibold text-foreground-700 transition hover:bg-background-100"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-2.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700 disabled:opacity-60"
+            >
+              {submitting ? (
+                <i className="ri-loader-4-line animate-spin" aria-hidden />
+              ) : (
+                <i className="ri-add-circle-line" aria-hidden />
+              )}
+              {submitting ? "Creating..." : "Create Order"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}

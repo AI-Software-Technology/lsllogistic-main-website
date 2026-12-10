@@ -1,0 +1,53 @@
+{
+  "name": "react",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "start:prod": "NODE_ENV=production node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "type-check": "tsc --noEmit --project tsconfig.app.json",
+    "type-check:backend": "tsc --noEmit --project tsconfig.backend.json",
+    "type-check:all": "npm run type-check && npm run type-check:backend"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "i18next": "^25.3.2",
+    "i18next-browser-languagedetector": "^8.2.0",
+    "mongodb": "^7.10.0",
+    "react": "^19.1.2",
+    "react-dom": "^19.1.2",
+    "react-i18next": "^15.6.0",
+    "react-router-dom": "^7.6.3",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.35.1",
+    "vite": "^8.0.1",
+    "unplugin-auto-import": "^19.3.0",
+    "source-map": "^0.7.6",
+    "jiti": "^2.6.1"
+  }
+}

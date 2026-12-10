@@ -1,0 +1,8 @@
+{
+  "name": "LSL Logistics Network",
+  "description": "LSL Logistics Network (OPC) Pvt. Ltd. — reliable ocean, air, road and rail freight forwarding, cold chain logistics, customs clearance, warehousing and door-to-door logistics services across India and global markets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
