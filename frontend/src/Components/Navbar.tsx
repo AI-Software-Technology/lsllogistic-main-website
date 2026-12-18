@@ -30,7 +30,8 @@ export default function Navbar() {
     };
   }, [mobileOpen]);
 
-  const desktopCompact = scrolled ? "h-16" : "h-20";
+  const desktopCompact = scrolled ? "h-[72px] md:h-20" : "h-20 md:h-24";
+  const mobileDrawerTop = scrolled ? "top-[72px]" : "top-20";
   const servicesActive = location.pathname.startsWith("/services");
 
   return (
@@ -41,9 +42,9 @@ export default function Navbar() {
           : "bg-background-50/70 backdrop-blur"
       }`}
     >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 md:px-6">
-        <div className={desktopCompact}>
-          <Logo />
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 md:px-6 lg:gap-8 ${desktopCompact}`}>
+        <div className="flex shrink-0 items-center">
+          <Logo compact={scrolled} />
         </div>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
@@ -122,7 +123,7 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 top-16 z-40 overflow-y-auto bg-background-50 md:hidden">
+        <div className={`fixed inset-0 ${mobileDrawerTop} z-40 overflow-y-auto bg-background-50 md:hidden`}>
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 pb-16 pt-4" aria-label="Mobile navigation">
             <Link to="/" className="rounded-md px-3 py-3 text-base font-medium text-foreground-800 hover:bg-background-100">
               Home

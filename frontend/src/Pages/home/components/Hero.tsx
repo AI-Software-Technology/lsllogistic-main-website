@@ -1,70 +1,249 @@
-import { Link } from "react-router-dom";
-import ScrollReveal from "@/Components/ScrollReveal";
+import { useEffect, useRef, useState } from "react";
 
-const trustPoints = ["End-to-End Logistics", "Reliable Delivery", "Global Connectivity"];
+const HERO_VIDEO_DESKTOP = "/videos/lsl-hero-logistics.mp4";
+const HERO_VIDEO_MOBILE = "/videos/lsl-hero-logistics-mobile.mp4";
+const HERO_POSTER = "/videos/lsl-hero-poster.jpg";
+
+interface HeroScene {
+  id: string;
+  title: string;
+  description: string;
+}
+
+const HERO_SCENES: readonly HeroScene[] = [
+  {
+    id: "ocean-freight",
+    title: "Ocean Freight Forwarding",
+    description:
+      "Reliable global ocean shipping solutions connecting businesses to international markets.",
+  },
+  {
+    id: "air-freight",
+    title: "Air Freight Forwarding",
+    description:
+      "Fast, secure and efficient air cargo transportation for time-sensitive shipments.",
+  },
+  {
+    id: "road-freight",
+    title: "Road Freight",
+    description:
+      "Seamless road transportation with dependable delivery across domestic and international routes.",
+  },
+  {
+    id: "rail-freight",
+    title: "Rail Freight",
+    description:
+      "Cost-effective and efficient rail cargo solutions for large-scale transportation.",
+  },
+  {
+    id: "warehousing-cold-chain",
+    title: "Warehousing & Cold Chain Logistics",
+    description:
+      "Smart storage, inventory handling and temperature-controlled cargo management.",
+  },
+  {
+    id: "complete-logistics",
+    title: "Complete Logistics Solutions",
+    description:
+      "Professional customs clearance, courier and door-to-door delivery services.",
+  },
+];
+
+/**
+ * Exact transition midpoints measured from frontend/public/videos/lsl-hero-logistics.mp4 (20.40s, 30fps):
+ *   Ocean -> Air:        2.60s - 3.40s (trigger 2.90s)
+ *   Air -> Road:         6.00s - 6.80s (trigger 6.30s)
+ *   Road -> Rail:        9.40s - 10.20s (trigger 9.70s)
+ *   Rail -> Warehousing: 12.80s - 13.60s (trigger 13.10s)
+ *   Warehousing -> Last: 16.20s - 17.00s (trigger 16.50s)
+ *   Last -> Ocean loop:  19.60s - 20.40s (trigger 19.90s, wrapping seamlessly into 0.00s)
+ */
+function getSceneIndexForTime(currentTime: number): number {
+  const t = Number.isFinite(currentTime) && currentTime >= 0 ? currentTime : 0;
+  if (t >= 19.9 || t < 2.9) return 0;
+  if (t < 6.3) return 1;
+  if (t < 9.7) return 2;
+  if (t < 13.1) return 3;
+  if (t < 16.5) return 4;
+  return 5;
+}
 
 export default function Hero() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [activeSceneIndex, setActiveSceneIndex] = useState(0);
+  const [videoSrc, setVideoSrc] = useState<string>(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      return HERO_VIDEO_MOBILE;
+    }
+    return HERO_VIDEO_DESKTOP;
+  });
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    return false;
+  });
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const updateMedia = () => {
+      setVideoSrc(mobileQuery.matches ? HERO_VIDEO_MOBILE : HERO_VIDEO_DESKTOP);
+      setPrefersReducedMotion(motionQuery.matches);
+    };
+
+    updateMedia();
+    mobileQuery.addEventListener("change", updateMedia);
+    motionQuery.addEventListener("change", updateMedia);
+
+    return () => {
+      mobileQuery.removeEventListener("change", updateMedia);
+      motionQuery.removeEventListener("change", updateMedia);
+    };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion || videoFailed) {
+      setActiveSceneIndex(0);
+      return;
+    }
+
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Autoplay was blocked by the browser; the poster/fallback image remains visible.
+      });
+    }
+
+    let rafId = 0;
+
+    const syncSceneToVideo = () => {
+      const nextIndex = getSceneIndexForTime(video.currentTime);
+      setActiveSceneIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+    };
+
+    const tick = () => {
+      syncSceneToVideo();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    video.addEventListener("timeupdate", syncSceneToVideo);
+    video.addEventListener("seeked", syncSceneToVideo);
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      video.removeEventListener("timeupdate", syncSceneToVideo);
+      video.removeEventListener("seeked", syncSceneToVideo);
+    };
+  }, [videoSrc, prefersReducedMotion, videoFailed]);
+
+  const showVideo = !prefersReducedMotion && !videoFailed;
+
   return (
-    <section className="relative flex min-h-[560px] items-center overflow-hidden md:min-h-[700px]">
+    <section
+      aria-label="LSL Logistics Network freight and supply chain services showcase"
+      className="relative flex min-h-[560px] w-full items-center overflow-hidden bg-primary-950 md:min-h-[700px]"
+    >
       <img
-        src="https://readdy.ai/api/search-image?query=Sweeping%20aerial%20view%20of%20a%20busy%20container%20terminal%20and%20port%20with%20large%20container%20ships%2C%20stacked%20shipping%20containers%2C%20gantry%20cranes%20and%20global%20cargo%20infrastructure%2C%20deep%20corporate%20blue%20and%20teal%20tone%2C%20cinematic%20atmospheric%20lighting%2C%20professional%20logistics%20photography%2C%20premium%20international%20freight%20aesthetic&width=1800&height=1000&seq=lsl-hero-1&orientation=landscape"
+        src={HERO_POSTER}
         alt="Global container port with cargo ships and cranes"
-        className="absolute inset-0 h-full w-full object-cover"
+        aria-hidden={showVideo}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary-950/70 via-primary-950/55 to-primary-950/80" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-24 md:px-6">
-        <ScrollReveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-accent-300/40 bg-accent-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent-200">
-            <i className="ri-global-line" aria-hidden />
-            Freight Forwarding &amp; Supply Chain
-          </span>
-        </ScrollReveal>
+      {showVideo && (
+        <video
+          ref={videoRef}
+          key={videoSrc}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          src={videoSrc}
+          poster={HERO_POSTER}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          disablePictureInPicture
+          onError={() => setVideoFailed(true)}
+        />
+      )}
 
-        <ScrollReveal delay={100}>
-          <h1 className="mt-6 max-w-3xl font-heading text-4xl font-extrabold leading-[1.05] text-foreground-50 md:text-6xl">
-            Connecting Businesses.
-            <span className="block text-accent-300">Moving Possibilities.</span>
-          </h1>
-        </ScrollReveal>
+      {/* Subtle directional left-side gradient scrim for clean typography contrast while keeping the video bright and visible */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-950/75 via-primary-950/35 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950/45 via-transparent to-primary-950/20"
+      />
 
-        <ScrollReveal delay={200}>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground-200 md:text-lg">
-            Reliable, efficient and technology-driven logistics solutions for businesses
-            across India and global markets.
-          </p>
-        </ScrollReveal>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-28 !text-[#FFFFFF] md:px-6 md:pb-20 md:pt-32">
+        <h1 className="sr-only">
+          LSL Logistics Network — Freight Forwarding and Integrated Supply Chain Services
+        </h1>
 
-        <ScrollReveal delay={300}>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md bg-accent-500 px-7 py-3.5 text-sm font-semibold text-foreground-950 transition hover:bg-accent-600"
-            >
-              Get a Quote
-              <i className="ri-arrow-right-line" aria-hidden />
-            </Link>
-            <Link
-              to="/track-order"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-50/40 bg-background-50/10 px-7 py-3.5 text-sm font-semibold text-foreground-50 backdrop-blur transition hover:bg-background-50/20"
-            >
-              <i className="ri-search-line" aria-hidden />
-              Track Your Shipment
-            </Link>
+        <div className="max-w-xl lg:max-w-2xl">
+          <div className="flex items-center gap-3">
+            <span className="h-[2px] w-8 bg-[#5EEAD4]" aria-hidden="true" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] !text-[#5EEAD4] sm:text-xs">
+              LOGISTICS SERVICES
+            </p>
           </div>
-        </ScrollReveal>
 
-        <ScrollReveal delay={400}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-background-50/15 pt-6">
-            {trustPoints.map((p, i) => (
-              <span key={p} className="flex items-center gap-2 text-sm font-medium text-foreground-100">
-                {i > 0 && <i className="ri-circle-fill text-[5px] text-accent-300" aria-hidden />}
-                <i className="ri-checkbox-circle-line text-accent-300" aria-hidden />
-                {p}
-              </span>
-            ))}
+          <div className="mt-4 grid md:mt-5">
+            {HERO_SCENES.map((scene, index) => {
+              const isActive = index === activeSceneIndex;
+              return (
+                <div
+                  key={scene.id}
+                  aria-hidden={!isActive}
+                  className={`col-start-1 row-start-1 ${
+                    isActive ? "pointer-events-auto" : "pointer-events-none"
+                  }`}
+                >
+                  <h2
+                    className={`font-heading text-3xl font-bold leading-[1.1] tracking-tight !text-[#FFFFFF] drop-shadow-[0_2px_18px_rgba(4,12,30,0.55)] transition-all motion-reduce:transform-none motion-reduce:transition-none sm:text-4xl md:text-5xl lg:text-[3.4rem] ${
+                      isActive
+                        ? "translate-y-0 opacity-100 duration-700 ease-out"
+                        : "-translate-y-1.5 opacity-0 duration-500 ease-in"
+                    }`}
+                  >
+                    {scene.title}
+                  </h2>
+
+                  <div
+                    aria-hidden="true"
+                    className={`mt-4 h-[2px] w-14 bg-[#5EEAD4] transition-all motion-reduce:transform-none motion-reduce:transition-none md:mt-5 ${
+                      isActive
+                        ? "scale-x-100 opacity-100 delay-100 duration-700 ease-out origin-left"
+                        : "scale-x-0 opacity-0 duration-500 ease-in origin-left"
+                    }`}
+                  />
+
+                  <p
+                    className={`mt-4 max-w-lg text-sm font-normal leading-relaxed !text-[#FFFFFF] drop-shadow-[0_1px_12px_rgba(4,12,30,0.6)] transition-all motion-reduce:transform-none motion-reduce:transition-none sm:text-base md:mt-5 md:text-lg md:leading-relaxed ${
+                      isActive
+                        ? "translate-y-0 opacity-100 delay-150 duration-700 ease-out"
+                        : "translate-y-3 opacity-0 duration-500 ease-in"
+                    }`}
+                  >
+                    {scene.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
-        </ScrollReveal>
+        </div>
       </div>
     </section>
   );

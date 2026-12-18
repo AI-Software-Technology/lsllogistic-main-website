@@ -64,7 +64,7 @@ async function startServer() {
         root: adminRoot,
         configFile: path.join(adminRoot, "vite.config.ts"),
         base: "/admin/",
-        server: { middlewareMode: true, hmr: false },
+        server: { middlewareMode: true, hmr: false, ws: false },
         appType: "spa",
       });
       closableDevServers.push(adminVite);
@@ -89,7 +89,7 @@ async function startServer() {
         root: frontendRoot,
         configFile: path.join(frontendRoot, "vite.config.ts"),
         base: "/",
-        server: { middlewareMode: true, hmr: false },
+        server: { middlewareMode: true, hmr: false, ws: false },
         appType: "spa",
       });
       closableDevServers.push(frontendVite);
