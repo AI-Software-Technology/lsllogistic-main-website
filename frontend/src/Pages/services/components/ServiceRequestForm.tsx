@@ -41,7 +41,7 @@ function Field({ field, value, onChange }: { field: FormField; value: string; on
     value,
     onChange: (e: { target: { value: string } }) => onChange(e.target.value),
     className:
-      "w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200",
+      "w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm",
   };
 
   if (field.type === "textarea") {
@@ -202,7 +202,7 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
 
   if (enquiry) {
     return (
-      <div className="rounded-lg border border-background-200 bg-background-50 p-8 text-center md:p-12">
+      <div className="rounded-lg border border-background-200 bg-background-50 p-5 text-center sm:p-8 md:p-12">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent-100">
           <i className="ri-checkbox-circle-fill text-3xl text-accent-600" aria-hidden />
         </span>
@@ -214,15 +214,15 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
           requirements and create your shipment order shortly. Please save your Enquiry ID for
           reference.
         </p>
-        <div className="mx-auto mt-6 inline-flex flex-col items-center rounded-lg border border-background-200 bg-background-100 px-8 py-5">
+        <div className="mx-auto mt-6 inline-flex max-w-full flex-col items-center rounded-lg border border-background-200 bg-background-100 px-5 py-4 sm:px-8 sm:py-5">
           <span className="text-xs uppercase tracking-wide text-foreground-500">Your Enquiry ID</span>
-          <span className="mt-1 font-heading text-2xl font-bold tracking-wide text-primary-700">
+          <span className="mt-1 break-all font-heading text-xl font-bold tracking-wide text-primary-700 sm:text-2xl">
             {enquiry.enquiryId}
           </span>
         </div>
-        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-foreground-500">
-          <i className="ri-information-line" aria-hidden />
-          You will receive an AWB (Air Waybill) number once your enquiry is confirmed — use it to track your shipment.
+        <div className="mt-4 flex items-start justify-center gap-2 text-xs text-foreground-500">
+          <i className="ri-information-line mt-0.5 shrink-0" aria-hidden />
+          <span>You will receive an AWB (Air Waybill) number once your enquiry is confirmed — use it to track your shipment.</span>
         </div>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
@@ -231,7 +231,7 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
               setEnquiry(null);
               setValues({});
             }}
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700 sm:w-auto sm:whitespace-nowrap"
           >
             <i className="ri-add-line" aria-hidden />
             Submit Another Enquiry
@@ -242,7 +242,7 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-lg border border-background-200 bg-background-50 p-6 md:p-8" noValidate>
+    <form onSubmit={handleSubmit} className="rounded-lg border border-background-200 bg-background-50 p-4 sm:p-6 md:p-8" noValidate>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {BASE_FIELDS.map((field) => (
           <div key={field.name}>
@@ -276,7 +276,7 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
             placeholder="Tell us about your shipment requirements and our logistics team will get back to you with the next steps."
             value={values.message ?? ""}
             onChange={(e) => setValue("message", e.target.value)}
-            className="w-full resize-none rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+            className="w-full resize-none rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
           />
         </div>
       </div>
@@ -306,7 +306,7 @@ export default function ServiceRequestForm({ serviceSlug, serviceName }: Service
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700 disabled:opacity-60"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700 disabled:opacity-60 sm:w-auto"
         >
           {submitting ? (
             <i className="ri-loader-4-line animate-spin" aria-hidden />

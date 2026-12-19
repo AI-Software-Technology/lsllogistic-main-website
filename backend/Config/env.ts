@@ -218,6 +218,13 @@ export function validateEnvironment(): void {
         "[Config] Warning: MONGODB_URI is not set in production. Database-backed APIs will return 503 until configured."
       );
     }
+
+    const siteUrl = cleanEnv(process.env.SITE_URL);
+    if (!siteUrl || !/^https?:\/\//i.test(siteUrl)) {
+      console.warn(
+        "[Config] Warning: SITE_URL is not set to a full https:// origin (e.g. https://lsllogistics.in). Set SITE_URL in .env for canonical sitemap and robots.txt generation."
+      );
+    }
   }
 
   if (errors.length > 0) {

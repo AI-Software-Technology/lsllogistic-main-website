@@ -33,7 +33,7 @@ export default function QuoteSection() {
           </ScrollReveal>
 
           <ScrollReveal delay={120}>
-            <div className="rounded-lg border border-background-200 bg-background-50 p-6 shadow-card md:p-8">
+            <div className="rounded-lg border border-background-200 bg-background-50 p-4 shadow-card sm:p-6 md:p-8">
               <QuoteForm source="home_quote" />
             </div>
           </ScrollReveal>

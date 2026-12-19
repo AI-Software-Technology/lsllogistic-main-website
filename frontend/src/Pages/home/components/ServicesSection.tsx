@@ -23,7 +23,10 @@ export default function ServicesSection() {
                   <img
                     src={service.image}
                     alt={service.alt}
+                    width={1200}
+                    height={800}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-primary-950/60 to-transparent" />
@@ -40,10 +43,10 @@ export default function ServicesSection() {
                   </p>
                   <Link
                     to={`/services/${service.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary-600 transition hover:gap-2 hover:text-primary-700"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold leading-snug text-primary-600 transition hover:gap-2 hover:text-primary-700"
                   >
-                    Learn More
-                    <i className="ri-arrow-right-line" aria-hidden />
+                    <span>Explore {service.name}</span>
+                    <i className="ri-arrow-right-line shrink-0" aria-hidden />
                   </Link>
                 </div>
               </article>
@@ -57,7 +60,7 @@ export default function ServicesSection() {
               to="/services"
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-7 py-3.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700"
             >
-              View All Services
+              Explore All Logistics Services
               <i className="ri-arrow-right-line" aria-hidden />
             </Link>
           </div>

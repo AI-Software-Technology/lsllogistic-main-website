@@ -33,10 +33,6 @@ export const TIMELINE_STATUSES = [
   "Delivered",
 ] as const;
 
-export function sampleAwbNumber(): string {
-  return "7745123390";
-}
-
 function normalizeAwbInput(awb: string): string {
   return (awb || "").trim().replace(/\s+/g, "").toUpperCase();
 }

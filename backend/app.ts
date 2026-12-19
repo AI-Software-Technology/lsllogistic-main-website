@@ -11,6 +11,7 @@ import adminCoreRoutes from "./Routes/admin/coreRoutes.ts";
 import adminEnquiryRoutes from "./Routes/admin/enquiryRoutes.ts";
 import adminOrderRoutes from "./Routes/admin/orderRoutes.ts";
 import publicEnquiryRoutes from "./Routes/public/enquiryRoutes.ts";
+import publicSeoRoutes, { normalizePublicTrailingSlash } from "./Routes/public/seoRoutes.ts";
 import publicTrackingRoutes from "./Routes/public/trackingRoutes.ts";
 
 export function createExpressApp(): Express {
@@ -22,7 +23,15 @@ export function createExpressApp(): Express {
   app.use(securityHeaders);
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: false, limit: "1mb" }));
+  app.use("/api", (_req, res, next) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+    next();
+  });
   app.use("/api", rejectMongoOperators);
+
+  // Public technical SEO endpoints & canonical trailing-slash normalization
+  app.use(normalizePublicTrailingSlash);
+  app.use(publicSeoRoutes);
 
   // API routes are always registered before any Admin or Frontend static/SPA handlers.
   app.get("/api/health", async (_req, res) => {

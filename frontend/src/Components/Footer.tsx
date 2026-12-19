@@ -9,14 +9,17 @@ const companyLinks = [
 ];
 
 const footerServices = [
-  { slug: "ocean-freight-forwarding", label: "Ocean Freight" },
-  { slug: "air-freight-forwarding", label: "Air Freight" },
+  { slug: "ocean-freight-forwarding", label: "Ocean Freight Forwarding" },
+  { slug: "air-freight-forwarding", label: "Air Freight Forwarding" },
   { slug: "road-freight", label: "Road Freight" },
   { slug: "rail-freight", label: "Rail Freight" },
-  { slug: "cold-chain-logistics", label: "Cold Chain" },
+  { slug: "value-added-services", label: "Value Added Services" },
+  { slug: "cold-chain-logistics", label: "Cold Chain Logistics" },
   { slug: "custom-clearance", label: "Custom Clearance" },
-  { slug: "warehousing-distribution", label: "Warehousing" },
-  { slug: "door-to-door-logistics", label: "Door-to-Door" },
+  { slug: "air-charter-services", label: "Air Charter Services" },
+  { slug: "warehousing-distribution", label: "Warehousing & Distribution" },
+  { slug: "courier-services", label: "Courier Services" },
+  { slug: "door-to-door-logistics", label: "Door-to-Door Logistics" },
 ];
 
 export default function Footer() {
@@ -79,16 +82,16 @@ export default function Footer() {
                   <i className="ri-map-pin-2-line mt-0.5 text-accent-300" aria-hidden />
                   <span>
                     Flat No. 54-C, 2nd Floor, Block-WP, Near Jhule Lal Mandir,
-                    Pitampura, New Delhi – 110034
+                    Pitampura, New Delhi – 110034, India
                   </span>
                 </span>
               </p>
-              <a href="mailto:info@lsllogistics.com" className="flex items-center gap-2 transition hover:text-accent-300">
-                <i className="ri-mail-line text-accent-300" aria-hidden />
+              <a href="mailto:info@lsllogistics.com" className="flex items-center gap-2 py-1 break-all transition hover:text-accent-300">
+                <i className="ri-mail-line shrink-0 text-accent-300" aria-hidden />
                 info@lsllogistics.com
               </a>
-              <a href="tel:+911140001234" className="flex items-center gap-2 transition hover:text-accent-300">
-                <i className="ri-phone-line text-accent-300" aria-hidden />
+              <a href="tel:+911140001234" className="flex items-center gap-2 py-1 transition hover:text-accent-300">
+                <i className="ri-phone-line shrink-0 text-accent-300" aria-hidden />
                 +91 11 4000 1234
               </a>
             </div>
@@ -110,16 +113,20 @@ export default function Footer() {
           <p className="text-xs text-foreground-400">
             © 2026 LSL Logistics Network (OPC) Pvt. Ltd. All Rights Reserved.
           </p>
-          <div className="flex items-center gap-4 text-xs text-foreground-400">
-            <Link to="/contact" className="transition hover:text-accent-300">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-foreground-400">
+            <Link to="/contact" className="py-1 transition hover:text-accent-300">
               Privacy Policy
             </Link>
-            <span className="text-primary-700">|</span>
-            <Link to="/contact" className="transition hover:text-accent-300">
+            <span className="text-primary-700" aria-hidden>|</span>
+            <Link to="/contact" className="py-1 transition hover:text-accent-300">
               Terms &amp; Conditions
             </Link>
-            <span className="text-primary-700">|</span>
-            <a href="/admin" className="transition hover:text-accent-300">
+            <span className="text-primary-700" aria-hidden>|</span>
+            <a
+              href="/admin"
+              rel="nofollow noopener"
+              className="py-1 transition hover:text-accent-300"
+            >
               Admin Panel
             </a>
           </div>

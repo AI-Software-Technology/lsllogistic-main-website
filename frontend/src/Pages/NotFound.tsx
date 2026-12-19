@@ -7,12 +7,13 @@ export default function NotFound() {
   usePageMeta(
     "Page Not Found | LSL Logistics Network",
     "The page you requested could not be found on LSL Logistics Network.",
-    location.pathname
+    location.pathname,
+    { noindex: true }
   );
 
   return (
-    <section className="flex min-h-[70vh] items-center justify-center bg-background-50 px-4 py-24">
-      <div className="mx-auto max-w-xl text-center">
+    <section className="flex min-h-[70vh] items-center justify-center bg-background-50 px-4 pb-16 pt-28 sm:py-24">
+      <div className="mx-auto w-full max-w-xl text-center">
         <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary-600">
           <span className="h-px w-6 bg-primary-600" aria-hidden />
           Error 404
@@ -25,30 +26,30 @@ export default function NotFound() {
           address may have been entered incorrectly.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:justify-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700 sm:w-auto"
           >
             <i className="ri-home-4-line" aria-hidden />
             Back to Home
           </Link>
           <Link
             to="/track-order"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700 sm:w-auto"
           >
             <i className="ri-map-pin-line" aria-hidden />
             Track Shipment
           </Link>
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700 sm:w-auto"
           >
             Our Services
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700 sm:w-auto"
           >
             Contact Us
           </Link>

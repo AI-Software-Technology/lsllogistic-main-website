@@ -11,6 +11,7 @@ import {
   validateEnvironment,
 } from "./Config/env.ts";
 import { closeMongoConnection } from "./DB/mongo.ts";
+import { isKnownPublicRoute } from "./Routes/public/seoRoutes.ts";
 
 const SHUTDOWN_TIMEOUT_MS = 10_000;
 
@@ -71,12 +72,14 @@ async function startServer() {
 
       app.use((req, res, next) => {
         if (req.path === "/admin") {
+          res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
           const queryIndex = req.originalUrl.indexOf("?");
           const suffix = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
           res.redirect(302, `/admin/${suffix}`);
           return;
         }
         if (req.path.startsWith("/admin/")) {
+          res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
           adminVite.middlewares(req, res, next);
           return;
         }
@@ -116,7 +119,11 @@ async function startServer() {
     const adminAssetsPrefix = path.join(adminDistDir, "assets") + path.sep;
     const frontendAssetsPrefix = path.join(frontendDistDir, "assets") + path.sep;
 
-    // 1. Admin SPA static assets & direct-refresh SPA fallback under /admin
+    // 1. Admin SPA static assets & direct-refresh SPA fallback under /admin (never indexable)
+    app.use("/admin", (_req, res, next) => {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+      next();
+    });
     app.use(
       "/admin",
       express.static(adminDistDir, {
@@ -131,6 +138,7 @@ async function startServer() {
     });
     app.get(["/admin", "/admin/{*splat}"], (_req, res) => {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
       res.sendFile(adminIndexPath);
     });
 
@@ -146,9 +154,13 @@ async function startServer() {
     app.use("/assets", (_req, res) => {
       res.status(404).end();
     });
-    app.get("/{*splat}", (_req, res) => {
+    app.get("/{*splat}", (req, res) => {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-      res.sendFile(frontendIndexPath);
+      const statusCode = isKnownPublicRoute(req.path) ? 200 : 404;
+      if (statusCode === 404) {
+        res.setHeader("X-Robots-Tag", "noindex, nofollow");
+      }
+      res.status(statusCode).sendFile(frontendIndexPath);
     });
   }
 

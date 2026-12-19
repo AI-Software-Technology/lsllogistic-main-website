@@ -1,8 +1,17 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "@/Components/PageHeader";
 import TrackingWidget from "@/Components/TrackingWidget";
 import ScrollReveal from "@/Components/ScrollReveal";
+import FaqAccordion from "@/Components/FaqAccordion";
 import usePageMeta from "@/Hooks/usePageMeta";
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  TRACKING_FAQS,
+} from "@/Data/seo";
 
 const statuses = [
   { label: "Order Received", note: "Shipment request has been registered." },
@@ -17,12 +26,33 @@ const statuses = [
   { label: "Cancelled", note: "Shipment has been cancelled." },
 ];
 
+const TRACK_TITLE = "Track Shipment by AWB Number | LSL Logistics Cargo Tracking";
+const TRACK_DESCRIPTION =
+  "Track your LSL Logistics domestic or international shipment by AWB (Air Waybill) number. View live status updates, customs milestones and delivery progress — no login required.";
+
 export default function TrackPage() {
-  usePageMeta(
-    "Track Your Shipment | AWB Number Tracking | LSL Logistics Network",
-    "Track your LSL Logistics shipment in real time by entering your AWB (Air Waybill) number. Check current status, shipment timeline and estimated delivery — no login required.",
-    "/track-order"
-  );
+  const structuredData = useMemo(() => {
+    if (typeof window === "undefined") return undefined;
+    const origin = window.location.origin;
+    return [
+      buildOrganizationSchema(origin),
+      buildWebPageSchema(origin, {
+        path: "/track-order",
+        name: TRACK_TITLE,
+        description: TRACK_DESCRIPTION,
+        includeBreadcrumb: true,
+      }),
+      buildBreadcrumbSchema(origin, "/track-order", [
+        { label: "Home", to: "/" },
+        { label: "Shipment Tracking" },
+      ]),
+      buildFaqSchema(origin, "/track-order", TRACKING_FAQS),
+    ];
+  }, []);
+
+  usePageMeta(TRACK_TITLE, TRACK_DESCRIPTION, "/track-order", {
+    structuredData,
+  });
 
   return (
     <>
@@ -46,8 +76,8 @@ export default function TrackPage() {
                 Understanding Your Shipment Status
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-foreground-600 md:text-base">
-                Here's what each status means as your cargo moves through the LSL
-                logistics network.
+                Here&apos;s what each status means as your cargo moves through the LSL Logistics
+                network.
               </p>
             </div>
           </ScrollReveal>
@@ -60,7 +90,7 @@ export default function TrackPage() {
                     <i className="ri-information-line text-accent-700" aria-hidden />
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-foreground-950">{s.label}</p>
+                    <h3 className="text-sm font-bold text-foreground-950">{s.label}</h3>
                     <p className="mt-1 text-xs leading-relaxed text-foreground-600">{s.note}</p>
                   </div>
                 </div>
@@ -69,24 +99,42 @@ export default function TrackPage() {
           </div>
 
           <ScrollReveal>
-            <div className="mt-12 rounded-lg border border-background-200 bg-background-100 p-8 text-center">
+            <div className="mt-12 rounded-lg border border-background-200 bg-background-100 p-5 text-center sm:p-8">
               <h3 className="font-heading text-xl font-bold text-foreground-950">
                 Need help with your shipment?
               </h3>
               <p className="mt-2 text-sm text-foreground-600">
-                Our team is ready to assist you with tracking, quotes and any logistics query.
+                Our New Delhi operations desk is ready to assist with tracking updates, customs
+                clearance questions, or new freight quotes.
               </p>
-              <Link
-                to="/contact"
-                className="mt-6 inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700"
-              >
-                Contact Our Team
-                <i className="ri-arrow-right-line" aria-hidden />
-              </Link>
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+                <Link
+                  to="/contact"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700 sm:w-auto sm:whitespace-nowrap"
+                >
+                  Contact Our Team
+                  <i className="ri-arrow-right-line shrink-0" aria-hidden />
+                </Link>
+                <Link
+                  to="/services/door-to-door-logistics"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-background-300 bg-background-50 px-5 py-3 text-sm font-semibold text-foreground-800 transition hover:border-primary-300 hover:text-primary-700 sm:w-auto sm:whitespace-nowrap"
+                >
+                  Explore Door-to-Door Logistics
+                </Link>
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
+
+      <FaqAccordion
+        sectionId="tracking-faqs"
+        eyebrow="Tracking Help"
+        title="Shipment Tracking FAQs"
+        subtitle="Answers to common questions about tracking LSL Logistics consignments by AWB number."
+        faqs={TRACKING_FAQS}
+        background="muted"
+      />
     </>
   );
 }

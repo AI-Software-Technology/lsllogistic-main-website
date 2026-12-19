@@ -1,7 +1,15 @@
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import PageHeader from "@/Components/PageHeader";
 import ScrollReveal from "@/Components/ScrollReveal";
 import QuoteForm from "@/Components/QuoteForm";
 import usePageMeta from "@/Hooks/usePageMeta";
+import {
+  buildBreadcrumbSchema,
+  buildLocalBusinessSchema,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+} from "@/Data/seo";
 
 const contactCards = [
   {
@@ -27,18 +35,40 @@ const contactCards = [
   },
 ];
 
+const CONTACT_TITLE = "Contact LSL Logistics New Delhi | Get a Freight Quote in India";
+const CONTACT_DESCRIPTION =
+  "Contact LSL Logistics in Pitampura, New Delhi for freight forwarding quotes across India & Delhi NCR — ocean, air, road, rail, cold chain, customs clearance and warehousing.";
+
 export default function ContactPage() {
-  usePageMeta(
-    "Contact Us & Get a Quote | LSL Logistics Network",
-    "Get a logistics quote or reach LSL Logistics Network in New Delhi. Request pricing for ocean, air, road, rail, cold chain, customs and door-to-door freight services.",
-    "/contact"
-  );
+  const structuredData = useMemo(() => {
+    if (typeof window === "undefined") return undefined;
+    const origin = window.location.origin;
+    return [
+      buildOrganizationSchema(origin),
+      buildLocalBusinessSchema(origin),
+      buildWebPageSchema(origin, {
+        path: "/contact",
+        name: CONTACT_TITLE,
+        description: CONTACT_DESCRIPTION,
+        pageType: "ContactPage",
+        includeBreadcrumb: true,
+      }),
+      buildBreadcrumbSchema(origin, "/contact", [
+        { label: "Home", to: "/" },
+        { label: "Contact Us" },
+      ]),
+    ];
+  }, []);
+
+  usePageMeta(CONTACT_TITLE, CONTACT_DESCRIPTION, "/contact", {
+    structuredData,
+  });
 
   return (
     <>
       <PageHeader
         title="Let's Move Your Business Forward"
-        subtitle="Tell us about your shipment and our logistics team will contact you shortly with a tailored quote."
+        subtitle="Connect with our New Delhi logistics team for a tailored domestic or international freight quote across Delhi NCR, India and global markets."
         breadcrumb={[{ label: "Home", to: "/" }, { label: "Contact Us" }]}
       />
 
@@ -59,7 +89,7 @@ export default function ContactPage() {
                       <a
                         key={l}
                         href={c.href}
-                        className="mt-2 block text-sm font-medium text-primary-700 transition hover:text-primary-800"
+                        className="mt-2 inline-flex min-h-[40px] items-center break-all text-sm font-medium text-primary-700 transition hover:text-primary-800"
                       >
                         {l}
                       </a>
@@ -81,19 +111,19 @@ export default function ContactPage() {
                 Request a Quote
               </span>
               <h2 className="mt-3 font-heading text-2xl font-bold leading-tight text-foreground-950 md:text-3xl">
-                Get a Tailored Logistics Quote
+                Get a Tailored Logistics Quote from Delhi NCR
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-foreground-600 md:text-base">
-                Share your shipment details and our team will prepare a competitive,
-                tailored proposal. Forward enquiry, customs support and door-to-door
-                coordination — all from a single point of contact.
+                Share your shipment details and our New Delhi freight specialists will prepare a
+                competitive, tailored proposal. Ocean and air forwarding, custom clearance,
+                warehousing, and door-to-door coordination — all from a single point of contact.
               </p>
               <div className="mt-7 space-y-3">
                 {[
                   "Response within 24 hours",
-                  "Tailored multi-modal solutions",
+                  "Tailored multi-modal solutions across India & global routes",
                   "Transparent, competitive pricing",
-                  "Dedicated logistics coordinator",
+                  "Dedicated logistics coordinator in New Delhi",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-2.5 text-sm text-foreground-700">
                     <i className="ri-check-line text-accent-600" aria-hidden />
@@ -101,21 +131,31 @@ export default function ContactPage() {
                   </div>
                 ))}
               </div>
+              <div className="mt-7 flex flex-wrap items-center gap-4 text-sm font-semibold text-primary-600">
+                <Link to="/services" className="inline-flex items-center gap-1 hover:text-primary-700">
+                  Browse All 11 Logistics Services
+                  <i className="ri-arrow-right-line" aria-hidden />
+                </Link>
+                <Link to="/track-order" className="inline-flex items-center gap-1 hover:text-primary-700">
+                  Track an AWB Shipment
+                  <i className="ri-arrow-right-line" aria-hidden />
+                </Link>
+              </div>
             </ScrollReveal>
 
             <ScrollReveal delay={120}>
-              <div className="rounded-lg border border-background-200 bg-background-100 p-6 md:p-8">
+              <div className="rounded-lg border border-background-200 bg-background-100 p-4 sm:p-6 md:p-8">
                 <QuoteForm source="contact_quote" />
               </div>
             </ScrollReveal>
           </div>
 
           <ScrollReveal>
-            <div className="mt-16 overflow-hidden rounded-lg">
+            <div className="mt-14 overflow-hidden rounded-lg md:mt-16">
               <iframe
                 title="LSL Logistics Network registered office location on Google Maps"
                 src="https://www.google.com/maps?q=Pitampura%2C%20New%20Delhi%2C%20India&output=embed"
-                className="h-[380px] w-full border-0"
+                className="h-[280px] w-full border-0 sm:h-[340px] md:h-[380px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

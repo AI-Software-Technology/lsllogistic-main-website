@@ -21,9 +21,9 @@ export default function ProcessSection() {
           />
         </ScrollReveal>
 
-        <div className="relative mt-14 grid grid-cols-1 gap-8 md:grid-cols-5">
+        <div className="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-5">
           {steps.map((step, i) => (
-            <ScrollReveal key={step.num} delay={i * 90}>
+            <ScrollReveal key={step.num} delay={i * 70}>
               <div className="relative flex h-full flex-col items-center text-center">
                 <div className="relative">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-600">
@@ -34,10 +34,10 @@ export default function ProcessSection() {
                   </span>
                 </div>
                 <h3 className="mt-4 font-heading text-base font-bold text-foreground-950">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground-600">{step.desc}</p>
+                <p className="mt-2 max-w-[240px] text-sm leading-relaxed text-foreground-600">{step.desc}</p>
                 {i < steps.length - 1 && (
                   <span
-                    className="absolute right-[-2rem] top-8 hidden text-2xl text-primary-300 md:block"
+                    className="absolute right-[-1.5rem] top-8 hidden text-2xl text-primary-300 lg:block"
                     aria-hidden
                   >
                     <i className="ri-arrow-right-line" />

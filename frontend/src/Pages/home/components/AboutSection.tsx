@@ -20,8 +20,12 @@ export default function AboutSection() {
             <div className="relative">
               <img
                 src="https://readdy.ai/api/search-image?query=Professional%20logistics%20operations%20team%20reviewing%20global%20container%20operations%20at%20a%20port%2C%20with%20cargo%20ships%20and%20containers%20behind%2C%20corporate%20business%20photography%2C%20confident%20and%20professional%2C%20premium%20tone%2C%20sharp%20detail&width=1000&height=800&seq=lsl-about-1&orientation=portrait"
-                alt="LSL logistics operations team at a container port"
-                className="h-[420px] w-full rounded-lg object-cover md:h-[520px]"
+                alt="LSL Logistics Network operations team coordinating container shipping at an international port"
+                width={1000}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="h-[260px] w-full rounded-lg object-cover sm:h-[380px] md:h-[520px]"
               />
               <div className="absolute -bottom-6 -right-4 hidden rounded-lg bg-accent-500 px-6 py-5 shadow-soft md:block">
                 <p className="text-3xl font-extrabold text-foreground-950">
@@ -41,10 +45,10 @@ export default function AboutSection() {
               Logistics Built Around Your Business
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-foreground-600 md:text-base">
-              LSL Logistics Network provides integrated logistics and supply chain solutions
-              designed to help businesses move goods efficiently, securely and reliably. We
-              combine deep freight expertise with technology to give your cargo the speed,
-              safety and transparency it deserves.
+              Headquartered in New Delhi, India, LSL Logistics Network provides integrated freight
+              forwarding and supply chain solutions for businesses across Delhi NCR, India, and
+              international trade lanes. We combine multimodal freight expertise with real-time
+              shipment visibility to give your cargo the speed, safety, and reliability it deserves.
             </p>
             <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {highlights.map((h) => (
@@ -58,9 +62,9 @@ export default function AboutSection() {
             </ul>
             <Link
               to="/about-us"
-              className="mt-8 inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700"
+              className="mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary-600 px-6 py-3 text-sm font-semibold text-background-50 transition hover:bg-primary-700 sm:w-auto sm:whitespace-nowrap"
             >
-              Know More About Us
+              About LSL Logistics Network
               <i className="ri-arrow-right-line" aria-hidden />
             </Link>
           </ScrollReveal>

@@ -149,20 +149,24 @@ export default function Hero() {
   return (
     <section
       aria-label="LSL Logistics Network freight and supply chain services showcase"
-      className="relative flex min-h-[560px] w-full items-center overflow-hidden bg-primary-950 md:min-h-[700px]"
+      className="relative flex min-h-[480px] w-full items-center overflow-hidden bg-primary-950 sm:min-h-[560px] md:min-h-[700px]"
     >
       <img
         src={HERO_POSTER}
-        alt="Global container port with cargo ships and cranes"
+        alt="LSL Logistics Network global container port with cargo ships and cranes"
+        width={1920}
+        height={1080}
+        fetchPriority="high"
+        decoding="async"
         aria-hidden={showVideo}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {showVideo && (
         <video
           ref={videoRef}
           key={videoSrc}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
           src={videoSrc}
           poster={HERO_POSTER}
           autoPlay
@@ -180,22 +184,22 @@ export default function Hero() {
       {/* Subtle directional left-side gradient scrim for clean typography contrast while keeping the video bright and visible */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-950/75 via-primary-950/35 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-950/80 via-primary-950/45 to-primary-950/15 sm:from-primary-950/75 sm:via-primary-950/35 sm:to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950/45 via-transparent to-primary-950/20"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950/50 via-transparent to-primary-950/25 sm:from-primary-950/45 sm:to-primary-950/20"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-28 !text-[#FFFFFF] md:px-6 md:pb-20 md:pt-32">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-12 pt-24 !text-[#FFFFFF] sm:pb-16 sm:pt-28 md:px-6 md:pb-20 md:pt-32">
         <h1 className="sr-only">
           LSL Logistics Network — Freight Forwarding and Integrated Supply Chain Services
         </h1>
 
         <div className="max-w-xl lg:max-w-2xl">
           <div className="flex items-center gap-3">
-            <span className="h-[2px] w-8 bg-[#5EEAD4]" aria-hidden="true" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] !text-[#5EEAD4] sm:text-xs">
+            <span className="h-[2px] w-8 shrink-0 bg-[#5EEAD4]" aria-hidden="true" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] !text-[#5EEAD4] sm:text-xs sm:tracking-[0.24em]">
               LOGISTICS SERVICES
             </p>
           </div>
@@ -207,12 +211,12 @@ export default function Hero() {
                 <div
                   key={scene.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 ${
+                  className={`col-start-1 row-start-1 min-w-0 ${
                     isActive ? "pointer-events-auto" : "pointer-events-none"
                   }`}
                 >
                   <h2
-                    className={`font-heading text-3xl font-bold leading-[1.1] tracking-tight !text-[#FFFFFF] drop-shadow-[0_2px_18px_rgba(4,12,30,0.55)] transition-all motion-reduce:transform-none motion-reduce:transition-none sm:text-4xl md:text-5xl lg:text-[3.4rem] ${
+                    className={`break-words font-heading text-[1.75rem] font-bold leading-[1.15] tracking-tight !text-[#FFFFFF] drop-shadow-[0_2px_18px_rgba(4,12,30,0.55)] transition-all motion-reduce:transform-none motion-reduce:transition-none sm:text-4xl sm:leading-[1.1] md:text-5xl lg:text-[3.4rem] ${
                       isActive
                         ? "translate-y-0 opacity-100 duration-700 ease-out"
                         : "-translate-y-1.5 opacity-0 duration-500 ease-in"

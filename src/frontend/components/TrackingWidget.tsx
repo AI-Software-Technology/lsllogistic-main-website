@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { fetchShipmentByAwbNumber, sampleAwbNumber, type Shipment } from "@frontend/services/shipments";
+import { fetchShipmentByAwbNumber, type Shipment } from "@frontend/services/shipments";
 import TrackingResult from "./TrackingResult";
 
 export default function TrackingWidget() {
@@ -57,7 +57,7 @@ export default function TrackingWidget() {
                   <input
                     id="track-home-id"
                     type="text"
-                    placeholder="Enter AWB number e.g. 7745123390"
+                    placeholder="Enter your AWB number"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3.5 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
@@ -82,16 +82,6 @@ export default function TrackingWidget() {
                   {error}
                 </div>
               )}
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery(sampleAwbNumber());
-                  setError("");
-                }}
-                className="mt-3 w-fit text-xs font-medium text-primary-600 transition hover:text-primary-700"
-              >
-                Try sample AWB: {sampleAwbNumber()}
-              </button>
             </div>
 
             <div className="hidden lg:block">

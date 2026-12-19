@@ -88,6 +88,7 @@ Edit `.env` (`nano .env`) and set your real production values:
 - `HOST=127.0.0.1`
 - `PORT=3000`
 - `TRUST_PROXY=1`
+- `SITE_URL=https://lsllogistics.in`
 - `MONGODB_URI=<your MongoDB Atlas SRV string>`
 - `MONGODB_DB_NAME=lsl_logistics`
 - `SESSION_SECRET=<96-char hex secret generated above>`
@@ -97,7 +98,7 @@ Edit `.env` (`nano .env`) and set your real production values:
 - `ADMIN_NAME=LSL Operations Admin`
 - `SEED_DEMO_DATA=false` (recommended for clean production; never deletes existing data)
 
-> **Security Note:** Never commit `.env` to Git. Production startup will intentionally fail fast if `SESSION_SECRET` is missing or shorter than 32 characters, or if `dist/` has not been built.
+> **Security Note:** Never commit `.env` to Git. Production startup will intentionally fail fast if `SESSION_SECRET` is missing or shorter than 32 characters, or if `frontend/dist/` or `Admin/dist/` has not been built.
 
 ---
 
@@ -108,10 +109,10 @@ npm run type-check:all
 npm run build
 ```
 
-Verify `dist/index.html` exists before starting PM2:
+Verify production build artifacts exist before starting PM2:
 
 ```bash
-ls -la dist/index.html
+ls -la frontend/dist/index.html Admin/dist/index.html frontend/dist/googlee1a3dd86bbd786ab.html
 ```
 
 ---

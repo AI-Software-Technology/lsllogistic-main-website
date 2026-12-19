@@ -38,10 +38,10 @@ export default function TrackingResult({ shipment, loading }: TrackingResultProp
   return (
     <div className="overflow-hidden rounded-lg border border-background-200 bg-background-50">
       <div className="flex flex-col gap-3 border-b border-background-200 bg-background-100 p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-foreground-500">AWB Number</p>
-          <p className="font-heading text-lg font-bold text-foreground-950">{shipment.awbNumber}</p>
-          <p className="mt-0.5 text-xs text-foreground-400">Order ID (internal): {shipment.id}</p>
+          <p className="break-all font-heading text-lg font-bold text-foreground-950">{shipment.awbNumber}</p>
+          <p className="mt-0.5 break-all text-xs text-foreground-400">Order ID (internal): {shipment.id}</p>
         </div>
         <span
           className={`inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${formatStatusClass(shipment.status)}`}
@@ -115,13 +115,13 @@ export default function TrackingResult({ shipment, loading }: TrackingResultProp
             {detailRows.map((row) => (
               <div
                 key={row.label}
-                className="flex items-start justify-between gap-4 border-b border-background-100 pb-3"
+                className="flex flex-col gap-1 border-b border-background-100 pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
               >
-                <dt className="flex items-center gap-2 text-sm text-foreground-500">
+                <dt className="flex shrink-0 items-center gap-2 text-sm text-foreground-500">
                   <i className={`${row.icon} text-primary-600`} aria-hidden />
                   {row.label}
                 </dt>
-                <dd className="text-right text-sm font-medium text-foreground-800">{row.value || "—"}</dd>
+                <dd className="min-w-0 break-words text-sm font-medium text-foreground-800 sm:text-right">{row.value || "—"}</dd>
               </div>
             ))}
           </dl>

@@ -156,7 +156,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           type="text"
           required
           placeholder="Your full name"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -169,7 +169,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           name="company_name"
           type="text"
           placeholder="Your company"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -183,7 +183,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           type="email"
           required
           placeholder="name@company.com"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -196,7 +196,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           name="phone"
           type="tel"
           placeholder="+91 ..."
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -208,7 +208,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           id="service"
           name="service"
           required
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
           defaultValue=""
         >
           <option value="" disabled>
@@ -231,7 +231,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           name="cargo_type"
           type="text"
           placeholder="e.g. General cargo"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -244,7 +244,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           name="origin"
           type="text"
           placeholder="City / Country"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -257,7 +257,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           name="destination"
           type="text"
           placeholder="City / Country"
-          className="w-full rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
       </div>
 
@@ -272,7 +272,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
           maxLength={500}
           rows={4}
           placeholder="Tell us about your shipment requirement, expected timeline, weight and volume..."
-          className="w-full resize-none rounded-md border border-background-300 bg-background-50 px-4 py-3 text-sm text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200"
+          className="w-full resize-none rounded-md border border-background-300 bg-background-50 px-3.5 py-3 text-base text-foreground-900 outline-none transition focus:border-primary-400 focus:ring-2 focus:ring-primary-200 sm:px-4 sm:text-sm"
         />
         <p className="mt-1 text-right text-xs text-foreground-500">
           Max 500 characters
@@ -293,8 +293,8 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
       {state === "error" && formError && (
         <div className="sm:col-span-2 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <div className="flex items-center gap-2">
-            <i className="ri-error-warning-line" aria-hidden />
-            {formError}
+            <i className="ri-error-warning-line shrink-0" aria-hidden />
+            <span>{formError}</span>
           </div>
         </div>
       )}
@@ -303,7 +303,7 @@ export default function QuoteForm({ source = "contact_quote" }: QuoteFormProps) 
         <button
           type="submit"
           disabled={state === "loading"}
-          className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700 disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-md bg-primary-600 px-6 py-3.5 text-sm font-semibold text-background-50 transition hover:bg-primary-700 disabled:opacity-60 sm:w-auto"
         >
           {state === "loading" ? "Sending..." : "Request a Quote"}
           {state !== "loading" && <i className="ri-arrow-right-line" aria-hidden />}
